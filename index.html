@@ -1,0 +1,1093 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard Analitik Penjualan 2023-2027</title>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --bg-dark: #0a0e1a;
+            --bg-sidebar: #0f1629;
+            --bg-card: rgba(15,22,41,0.85);
+            --bg-hover: #1a2540;
+            --text-primary: #e8ecf4;
+            --text-secondary: #7a8baa;
+            --border-color: rgba(255,255,255,0.06);
+            --c-2023: #ff6b6b; --c-2024: #4ecdc4; --c-2025: #45b7d1; --c-2026: #f9ca24; --c-2027: #a29bfe;
+            --accent: #4ecdc4;
+            --sidebar-width: 240px;
+            --grad1: linear-gradient(135deg,#4ecdc4,#44bd9e);
+            --grad2: linear-gradient(135deg,#667eea,#764ba2);
+            --grad4: linear-gradient(135deg,#4facfe,#00f2fe);
+            --grad5: linear-gradient(135deg,#43e97b,#38f9d7);
+        }
+        *{margin:0;padding:0;box-sizing:border-box;}
+        body{font-family:'Plus Jakarta Sans',sans-serif;background:var(--bg-dark);color:var(--text-primary);height:100vh;overflow:hidden;display:flex;}
+        body::before{content:'';position:fixed;top:-50%;left:-50%;width:200%;height:200%;background:radial-gradient(circle at 20% 50%,rgba(78,205,196,0.04) 0%,transparent 50%),radial-gradient(circle at 80% 20%,rgba(102,126,234,0.04) 0%,transparent 50%),radial-gradient(circle at 50% 80%,rgba(162,155,254,0.03) 0%,transparent 50%);z-index:0;pointer-events:none;animation:bgFloat 20s ease-in-out infinite alternate;}
+        @keyframes bgFloat{0%{transform:translate(0,0)}100%{transform:translate(-2%,2%)}}
+
+        .sidebar{width:var(--sidebar-width);background:linear-gradient(180deg,#0f1629,#131b33);border-right:1px solid var(--border-color);display:flex;flex-direction:column;padding:24px 16px;height:100%;flex-shrink:0;position:relative;z-index:2;}
+        .brand{font-size:1.15rem;font-weight:800;margin-bottom:36px;display:flex;align-items:center;gap:10px;letter-spacing:-0.5px;}
+        .brand-icon{width:36px;height:36px;border-radius:10px;background:var(--grad1);display:flex;align-items:center;justify-content:center;font-size:1rem;color:#fff;box-shadow:0 4px 15px rgba(78,205,196,0.3);}
+        .nav-menu{list-style:none;display:flex;flex-direction:column;gap:4px;}
+        .nav-item{padding:11px 14px;border-radius:10px;cursor:pointer;transition:all 0.25s ease;display:flex;align-items:center;gap:11px;color:var(--text-secondary);font-size:0.82rem;font-weight:500;position:relative;overflow:hidden;}
+        .nav-item:hover{background:rgba(78,205,196,0.08);color:var(--text-primary);}
+        .nav-item.active{background:rgba(78,205,196,0.12);color:var(--accent);font-weight:600;}
+        .nav-item.active::before{content:'';position:absolute;left:0;top:15%;height:70%;width:3px;background:var(--grad1);border-radius:0 3px 3px 0;}
+        .nav-item i{width:18px;text-align:center;font-size:0.9rem;}
+
+        .main-content{flex:1;padding:28px 32px;overflow-y:auto;position:relative;z-index:1;scroll-behavior:smooth;}
+        .slide-header{margin-bottom:24px;}
+        .slide-header h2{font-size:1.6rem;font-weight:800;letter-spacing:-0.5px;background:linear-gradient(90deg,#e8ecf4,#7a8baa);-webkit-background-clip:text;-webkit-text-fill-color:transparent;}
+        .slide-header p{color:var(--text-secondary);font-size:0.85rem;margin-top:4px;}
+
+        .story-badge{display:inline-block;font-size:0.65rem;font-weight:700;text-transform:uppercase;letter-spacing:1.2px;padding:3px 10px;border-radius:6px;margin-bottom:8px;}
+        .story-badge.hook{background:rgba(255,107,107,0.12);color:#ff6b6b;}
+        .story-badge.context{background:rgba(69,183,209,0.12);color:#45b7d1;}
+        .story-badge.tension{background:rgba(249,202,36,0.12);color:#f9ca24;}
+        .story-badge.climax{background:rgba(255,107,107,0.18);color:#ff6b6b;}
+        .story-badge.insight{background:rgba(78,205,196,0.12);color:#4ecdc4;}
+        .story-badge.action{background:rgba(67,233,123,0.12);color:#43e97b;}
+
+        .view-section{display:none;animation:fadeIn 0.4s ease;}
+        .view-section.active{display:block;}
+        @keyframes fadeIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+
+        .grid-4{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-bottom:24px;}
+        .grid-2{display:grid;grid-template-columns:repeat(2,1fr);gap:18px;margin-bottom:24px;}
+        .grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-bottom:24px;}
+
+        .card{background:var(--bg-card);border-radius:16px;padding:22px;border:1px solid var(--border-color);position:relative;transition:all 0.3s ease;backdrop-filter:blur(12px);margin-bottom:18px;}
+        .card:hover{border-color:rgba(78,205,196,0.12);}
+        .card h3{font-size:0.92rem;font-weight:700;margin-bottom:16px;display:flex;align-items:center;gap:8px;color:var(--text-primary);}
+        .card h3 i{font-size:0.85rem;}
+        .card h4{font-size:0.88rem;font-weight:600;margin-bottom:12px;color:var(--text-secondary);}
+
+        .kpi-card{display:flex;flex-direction:column;justify-content:space-between;min-height:150px;cursor:pointer;overflow:hidden;margin-bottom:0;}
+        .kpi-card::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;border-radius:16px 16px 0 0;opacity:0.8;}
+        .kpi-card:nth-child(1)::before{background:var(--grad1);}
+        .kpi-card:nth-child(2)::before{background:var(--grad2);}
+        .kpi-card:nth-child(3)::before{background:var(--grad5);}
+        .kpi-card:nth-child(4)::before{background:var(--grad4);}
+        .kpi-title{font-size:0.75rem;color:var(--text-secondary);margin-bottom:8px;font-weight:600;text-transform:uppercase;letter-spacing:0.8px;}
+        .kpi-value{font-size:1.9rem;font-weight:800;margin-bottom:4px;}
+        .kpi-card:nth-child(1) .kpi-value{background:var(--grad1);-webkit-background-clip:text;-webkit-text-fill-color:transparent;}
+        .kpi-card:nth-child(2) .kpi-value{background:var(--grad2);-webkit-background-clip:text;-webkit-text-fill-color:transparent;}
+        .kpi-card:nth-child(3) .kpi-value{background:var(--grad5);-webkit-background-clip:text;-webkit-text-fill-color:transparent;}
+        .kpi-card:nth-child(4) .kpi-value{background:var(--grad4);-webkit-background-clip:text;-webkit-text-fill-color:transparent;}
+        .kpi-sub{font-size:0.78rem;color:var(--text-secondary);display:flex;align-items:center;gap:6px;margin-top:auto;}
+        .kpi-icon{width:40px;height:40px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:1rem;margin-bottom:8px;}
+        .kpi-card:nth-child(1) .kpi-icon{background:rgba(78,205,196,0.12);color:#4ecdc4;}
+        .kpi-card:nth-child(2) .kpi-icon{background:rgba(102,126,234,0.12);color:#667eea;}
+        .kpi-card:nth-child(3) .kpi-icon{background:rgba(67,233,123,0.12);color:#43e97b;}
+        .kpi-card:nth-child(4) .kpi-icon{background:rgba(79,172,254,0.12);color:#4facfe;}
+
+        .kpi-finding{font-size:0.72rem;font-weight:600;margin:4px 0 2px;padding:3px 8px;border-radius:6px;display:inline-block;line-height:1.4;}
+        .kpi-card:nth-child(1) .kpi-finding{background:rgba(78,205,196,0.08);color:#4ecdc4;}
+        .kpi-card:nth-child(2) .kpi-finding{background:rgba(102,126,234,0.08);color:#667eea;}
+        .kpi-card:nth-child(3) .kpi-finding{background:rgba(67,233,123,0.08);color:#43e97b;}
+        .kpi-card:nth-child(4) .kpi-finding{background:rgba(79,172,254,0.08);color:#4facfe;}
+
+        #analysis-popup{position:fixed;background:linear-gradient(145deg,#141c30,#0d1322);border:1px solid rgba(78,205,196,0.2);padding:18px;border-radius:14px;font-size:0.82rem;pointer-events:none;opacity:0;transition:opacity 0.25s;z-index:2000;box-shadow:0 20px 60px rgba(0,0,0,0.5);max-width:360px;backdrop-filter:blur(16px);}
+        #analysis-popup .popup-title{font-weight:700;font-size:0.9rem;margin-bottom:10px;padding-bottom:8px;border-bottom:1px solid rgba(255,255,255,0.06);display:flex;align-items:center;gap:8px;}
+        #analysis-popup .popup-section{margin:8px 0;line-height:1.6;color:#b8c5da;}
+        #analysis-popup .popup-section .plabel{font-weight:700;font-size:0.75rem;text-transform:uppercase;letter-spacing:0.5px;display:inline-block;margin-bottom:2px;}
+        #analysis-popup .popup-section .plabel.src{color:#4ecdc4;}
+        #analysis-popup .popup-section .plabel.result{color:#45b7d1;}
+        #analysis-popup .popup-section .plabel.solution{color:#f9ca24;}
+        #analysis-popup .popup-section .plabel.instruction{color:#a29bfe;}
+        #analysis-popup .popup-divider{height:1px;background:rgba(255,255,255,0.05);margin:8px 0;}
+
+        .insight-box{margin-top:16px;padding:12px 14px;border-radius:10px;font-size:0.78rem;line-height:1.6;color:#b8c5da;border-left:3px solid var(--accent);background:linear-gradient(135deg,rgba(78,205,196,0.06),rgba(78,205,196,0.02));}
+        .insight-box.warn{border-left-color:#f9ca24;background:linear-gradient(135deg,rgba(249,202,36,0.06),rgba(249,202,36,0.02));}
+        .insight-box.danger{border-left-color:#ff6b6b;background:linear-gradient(135deg,rgba(255,107,107,0.06),rgba(255,107,107,0.02));}
+        .insight-box.good{border-left-color:#43e97b;background:linear-gradient(135deg,rgba(67,233,123,0.06),rgba(67,233,123,0.02));}
+        .insight-box.critical{border-left-color:#ff6b6b;border-left-width:4px;background:linear-gradient(135deg,rgba(255,107,107,0.10),rgba(255,107,107,0.03));font-weight:500;}
+
+        .h-bar-container{display:flex;flex-direction:column;gap:10px;overflow-y:auto;max-height:380px;padding-right:4px;}
+        .h-bar-row{display:flex;align-items:center;gap:10px;font-size:0.82rem;width:100%;padding:4px 6px;border-radius:8px;transition:background 0.2s;}
+        .h-bar-row:hover{background:rgba(255,255,255,0.03);}
+        .h-bar-row.loss-row{background:rgba(255,107,107,0.05);border-left:3px solid #ff6b6b;padding-left:10px;}
+
+        .hbar-label{width:130px;text-align:right;color:var(--text-primary);font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding-right:8px;font-size:0.8rem;}
+        .hbar-track{flex:1;background:rgba(255,255,255,0.04);height:20px;border-radius:6px;overflow:hidden;position:relative;}
+        .hbar-fill{height:100%;width:0%;transition:width 1s cubic-bezier(0.4,0,0.2,1);border-radius:6px;position:relative;}
+        .hbar-value{width:85px;text-align:left;font-weight:700;font-variant-numeric:tabular-nums;color:var(--text-primary);font-size:0.8rem;}
+
+        .chart-legend{display:flex;justify-content:center;gap:18px;margin-bottom:16px;flex-wrap:wrap;}
+        .legend-item{display:flex;align-items:center;gap:6px;font-size:0.8rem;color:var(--text-secondary);padding:4px 10px;border-radius:8px;}
+        .legend-dot{width:10px;height:10px;border-radius:50%;box-shadow:0 0 8px rgba(0,0,0,0.3);}
+
+        svg.line-chart{width:100%;height:100%;overflow:visible;}
+        .line-path{fill:none;stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round;}
+        .chart-dot{fill:var(--bg-card);stroke-width:2;transition:r 0.2s;cursor:pointer;}
+        .chart-dot:hover{fill:#fff;}
+
+        .data-table-wrapper{overflow-x:auto;margin-top:10px;border-radius:10px;border:1px solid var(--border-color);}
+        .data-table{width:100%;border-collapse:collapse;font-size:0.8rem;}
+        .data-table th{background:rgba(78,205,196,0.06);text-align:left;padding:11px 14px;font-weight:700;color:var(--text-primary);border-bottom:2px solid var(--border-color);white-space:nowrap;font-size:0.75rem;text-transform:uppercase;letter-spacing:0.5px;}
+        .data-table td{padding:10px 14px;border-bottom:1px solid var(--border-color);color:var(--text-secondary);}
+        .data-table tr:last-child td{border-bottom:none;}
+        .data-table tr:hover td{background:rgba(78,205,196,0.03);color:var(--text-primary);}
+        .trend-up{color:#43e97b;font-weight:700;}
+        .trend-down{color:#ff6b6b;font-weight:700;}
+
+        .drilldown-section{max-height:0;overflow:hidden;transition:max-height 0.5s ease-in-out,opacity 0.5s ease-in-out;opacity:0;margin-top:0;}
+        .drilldown-section.open{max-height:4000px;opacity:1;margin-top:24px;border-top:1px solid var(--border-color);padding-top:20px;}
+        .section-header{font-size:1rem;font-weight:700;margin:16px 0 10px 0;color:var(--accent);border-left:3px solid var(--accent);padding-left:10px;}
+
+        #loader{position:fixed;top:0;left:0;width:100%;height:100%;background:var(--bg-dark);z-index:9999;display:flex;justify-content:center;align-items:center;flex-direction:column;gap:16px;}
+        .spinner{width:44px;height:44px;border:3px solid rgba(78,205,196,0.15);border-top-color:var(--accent);border-radius:50%;animation:spin 0.8s linear infinite;}
+        @keyframes spin{100%{transform:rotate(360deg)}}
+
+        .conclusion-list{padding-left:18px;line-height:2;font-size:0.88rem;color:#b8c5da;}
+        .conclusion-list li{margin-bottom:8px;}
+        .conclusion-list strong{color:var(--text-primary);}
+
+        .action-item{display:flex;align-items:flex-start;gap:14px;padding:14px 16px;border-radius:12px;margin-bottom:10px;border:1px solid var(--border-color);transition:all 0.25s;}
+        .action-item:hover{border-color:rgba(78,205,196,0.15);background:rgba(78,205,196,0.02);}
+        .action-priority{min-width:44px;height:44px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:0.75rem;flex-shrink:0;}
+        .action-priority.p1{background:rgba(255,107,107,0.15);color:#ff6b6b;}
+        .action-priority.p2{background:rgba(249,202,36,0.15);color:#f9ca24;}
+        .action-priority.p3{background:rgba(78,205,196,0.15);color:#4ecdc4;}
+        .action-body h4{font-size:0.88rem;font-weight:700;margin-bottom:4px;color:var(--text-primary);}
+        .action-body p{font-size:0.78rem;color:var(--text-secondary);line-height:1.5;}
+        .action-meta{display:flex;gap:10px;margin-top:8px;flex-wrap:wrap;}
+        .action-tag{font-size:0.68rem;padding:2px 8px;border-radius:6px;font-weight:600;}
+        .action-tag.impact{background:rgba(67,233,123,0.1);color:#43e97b;}
+        .action-tag.effort{background:rgba(162,155,254,0.1);color:#a29bfe;}
+        .action-tag.timeline{background:rgba(79,172,254,0.1);color:#4facfe;}
+
+        ::-webkit-scrollbar{width:6px;height:6px;}
+        ::-webkit-scrollbar-track{background:transparent;}
+        ::-webkit-scrollbar-thumb{background:rgba(78,205,196,0.15);border-radius:3px;}
+        ::-webkit-scrollbar-thumb:hover{background:rgba(78,205,196,0.3);}
+
+        @media(max-width:1200px){.grid-4{grid-template-columns:repeat(2,1fr);}.grid-3{grid-template-columns:repeat(2,1fr);}}
+        @media(max-width:768px){.grid-4,.grid-3,.grid-2{grid-template-columns:1fr;}.sidebar{width:60px;padding:16px 8px;}.brand span,.nav-item span{display:none;}.nav-item{justify-content:center;padding:12px;}.nav-item i{margin:0;}}
+    </style>
+</head>
+<body>
+
+<div id="analysis-popup"></div>
+
+<div id="loader">
+    <div class="spinner"></div>
+    <p style="color:var(--text-secondary);font-weight:500;font-size:0.9rem;">Memproses Data Analitik...</p>
+</div>
+
+<nav class="sidebar">
+    <div class="brand">
+        <div class="brand-icon"><i class="fa-solid fa-chart-pie"></i></div>
+        <span>Superstore</span>
+    </div>
+    <ul class="nav-menu">
+        <li class="nav-item active" onclick="switchView('dashboard',this)"><i class="fa-solid fa-gauge-high"></i><span>Pembuka</span></li>
+        <li class="nav-item" onclick="switchView('quarterly',this)"><i class="fa-solid fa-calendar-days"></i><span>Overview</span></li>
+        <li class="nav-item" onclick="switchView('trend',this)"><i class="fa-solid fa-chart-line"></i><span>Tren Revenue</span></li>
+        <li class="nav-item" onclick="switchView('category',this)"><i class="fa-solid fa-boxes-stacked"></i><span>Per Kategori</span></li>
+        <li class="nav-item" onclick="switchView('region',this)"><i class="fa-solid fa-earth-americas"></i><span>Per Region</span></li>
+        <li class="nav-item" onclick="switchView('employee',this)"><i class="fa-solid fa-user-tie"></i><span>Customer</span></li>
+        <li class="nav-item" onclick="switchView('conclusion',this)"><i class="fa-solid fa-clipboard-check"></i><span>Kesimpulan</span></li>
+    </ul>
+</nav>
+
+<main class="main-content">
+
+    <section id="dashboard" class="view-section active">
+        <div class="slide-header">
+            <div class="story-badge hook">Hook</div>
+            <h2>Laporan Kinerja Penjualan tahun 2023 - 2027</h2>
+            <p>Ringkasan eksekutif — apa yang paling penting dalam 5 tahun terakhir</p>
+        </div>
+        <div class="grid-4">
+            <div class="card kpi-card" data-analysis="revenue">
+                <div class="kpi-icon"><i class="fa-solid fa-sack-dollar"></i></div>
+                <span class="kpi-title">Total Revenue</span>
+                <span class="kpi-value" id="total-revenue">$0</span>
+                <div class="kpi-finding" id="finding-revenue">—</div>
+                <span class="kpi-sub"><i class="fa-solid fa-arrow-trend-up" style="color:#4ecdc4"></i> <span id="rev-growth">-</span></span>
+            </div>
+            <div class="card kpi-card" data-analysis="orders">
+                <div class="kpi-icon"><i class="fa-solid fa-receipt"></i></div>
+                <span class="kpi-title">Total Transaksi</span>
+                <span class="kpi-value" id="total-orders">0</span>
+                <div class="kpi-finding" id="finding-orders">—</div>
+                <span class="kpi-sub"><i class="fa-solid fa-arrow-trend-up" style="color:#667eea"></i> <span id="ord-avg">-</span></span>
+            </div>
+            <div class="card kpi-card" data-analysis="profit">
+                <div class="kpi-icon"><i class="fa-solid fa-money-bill-trend-up"></i></div>
+                <span class="kpi-title">Total Profit</span>
+                <span class="kpi-value" id="total-profit">$0</span>
+                <div class="kpi-finding" id="finding-profit">—</div>
+                <span class="kpi-sub"><i class="fa-solid fa-percent" style="color:#43e97b"></i> <span id="prof-margin">-</span></span>
+            </div>
+            <div class="card kpi-card" data-analysis="customer">
+                <div class="kpi-icon"><i class="fa-solid fa-users"></i></div>
+                <span class="kpi-title">Total Customer</span>
+                <span class="kpi-value" id="total-customer">0</span>
+                <div class="kpi-finding" id="finding-customer">—</div>
+                <span class="kpi-sub"><i class="fa-solid fa-repeat" style="color:#4facfe"></i> <span id="cust-freq">-</span></span>
+            </div>
+        </div>
+        <div class="card">
+            <h3><i class="fa-solid fa-chart-bar" style="color:var(--accent)"></i> <span id="headline-yearly">Revenue Tahunan</span></h3>
+            <div class="h-bar-container" id="dashboard-yearly-chart" style="margin-top:16px;"></div>
+            <div class="insight-box" id="insight-yearly-chart"></div>
+        </div>
+    </section>
+
+    <section id="quarterly" class="view-section">
+        <div class="slide-header">
+            <div class="story-badge context">Context</div>
+            <h2>Kapan Terjadi? Pola Kuartalan yang Menentukan</h2>
+            <p>Drill-down revenue dan metrik per kuartal — temukan pola musiman</p>
+        </div>
+        <div class="card">
+            <h3><i class="fa-solid fa-calendar" style="color:var(--accent)"></i> <span id="headline-quarterly-year">Pilih Tahun untuk Drill-Down Kuartal</span></h3>
+            <div style="font-size:0.82rem;color:var(--text-secondary);margin-bottom:14px;">Klik bar tahun untuk melihat detail kuartal dan perbandingan metrik.</div>
+            <div class="h-bar-container" id="quarterly-year-chart"></div>
+            <div class="insight-box" id="insight-quarterly-year"></div>
+        </div>
+        <div id="quarterly-drilldown" class="drilldown-section">
+            <div class="section-header" id="drilldown-title">Detail Tahun</div>
+            <div class="grid-2">
+                <div class="card">
+                    <h4><span id="headline-selected-quarterly">Revenue per Kuartal</span></h4>
+                    <div class="h-bar-container" id="selected-year-quarterly-chart"></div>
+                    <div class="insight-box" id="insight-selected-quarterly"></div>
+                </div>
+                <div class="card">
+                    <h4>Perbandingan Metrik Kuartal (vs Kuartal Sebelumnya)</h4>
+                    <div class="data-table-wrapper">
+                        <table class="data-table">
+                            <thead><tr><th>Periode</th><th>Revenue</th><th>Order</th><th>Avg Order</th><th>Cust Aktif</th><th>vs Q Sebelumnya</th></tr></thead>
+                            <tbody id="table-quarterly-drilldown"></tbody>
+                        </table>
+                    </div>
+                    <div class="insight-box" id="insight-quarterly-table"></div>
+                </div>
+            </div>
+            <div class="card">
+                <h4>Perbandingan Metrik Tahunan Lengkap</h4>
+                <div class="data-table-wrapper">
+                    <table class="data-table">
+                        <thead><tr><th>Tahun</th><th>Revenue</th><th>Order</th><th>Avg Order</th><th>Cust Aktif</th><th>vs Thn Lalu</th></tr></thead>
+                        <tbody id="table-yearly-full"></tbody>
+                    </table>
+                </div>
+                <div class="insight-box" id="insight-yearly-table"></div>
+            </div>
+        </div>
+    </section>
+
+    <section id="trend" class="view-section">
+        <div class="slide-header">
+            <div class="story-badge tension">Tension</div>
+            <h2>Di Mana Volatilitas Mengancam Stabilitas?</h2>
+            <p>Tren bulanan multi-tahun — identifikasi bulan-bulan kritis</p>
+        </div>
+        <div class="card" style="height:500px;position:relative;">
+            <div class="chart-legend" id="trend-legend"></div>
+            <svg id="trend-svg" class="line-chart"></svg>
+        </div>
+        <div class="insight-box" id="insight-trend"></div>
+    </section>
+
+    <section id="category" class="view-section">
+        <div class="slide-header">
+            <div class="story-badge climax">Climax</div>
+            <h2>Produk Apa yang Menjadi Akar Kerugian?</h2>
+            <p>Analisis kategori — siapa pahlawan, siapa parasit dalam portofolio</p>
+        </div>
+        <div class="grid-2">
+            <div class="card">
+                <h3><i class="fa-solid fa-sack-dollar" style="color:#43e97b"></i> <span id="headline-cat-rev">Top Revenue Kategori</span></h3>
+                <div class="h-bar-container" id="cat-rev-chart"></div>
+                <div class="insight-box good" id="insight-cat-rev"></div>
+            </div>
+            <div class="card">
+                <h3><i class="fa-solid fa-money-bill-trend-up" style="color:#4facfe"></i> <span id="headline-cat-prof">Top Profit Kategori</span></h3>
+                <div class="h-bar-container" id="cat-prof-chart"></div>
+                <div class="insight-box" id="insight-cat-prof"></div>
+            </div>
+        </div>
+        <div class="card">
+            <h3><i class="fa-solid fa-triangle-exclamation" style="color:#ff6b6b"></i> <span id="headline-subcat-loss">Net Profit per Sub-Kategori</span></h3>
+            <div class="h-bar-container" id="subcat-prof-chart"></div>
+            <div class="insight-box critical" id="insight-subcat-loss"></div>
+        </div>
+    </section>
+
+    <section id="region" class="view-section">
+        <div class="slide-header">
+            <div class="story-badge insight">Insight</div>
+            <h2>Di Wilayah Mana Peluang Terbesar Tersembunyi?</h2>
+            <p>Distribusi geografis — region mana yang perlu intervensi vs replikasi</p>
+        </div>
+        <div class="card">
+            <h3><span id="headline-region">Revenue per Region</span></h3>
+            <div class="h-bar-container" id="region-chart"></div>
+            <div class="insight-box" id="insight-region"></div>
+        </div>
+        <div class="card">
+            <h3>Detail Perbandingan Region</h3>
+            <div class="data-table-wrapper">
+                <table class="data-table">
+                    <thead><tr><th>Region</th><th>Revenue</th><th>Profit</th><th>Margin</th><th>Jml Customer</th><th>Top Kategori</th></tr></thead>
+                    <tbody id="table-region-detail"></tbody>
+                </table>
+            </div>
+            <div class="insight-box" id="insight-region-table"></div>
+        </div>
+        <div class="card">
+            <h3>Breakdown Produk Unggulan per Region</h3>
+            <div class="data-table-wrapper">
+                <table class="data-table">
+                    <thead><tr><th>Region</th><th>Produk / Sub-Kategori Terlaris</th><th>Kontribusi Revenue</th><th>Insight Produk</th></tr></thead>
+                    <tbody id="table-region-product"></tbody>
+                </table>
+            </div>
+            <div class="insight-box" id="insight-region-product"></div>
+        </div>
+    </section>
+
+    <section id="employee" class="view-section">
+        <div class="slide-header">
+            <div class="story-badge insight">Insight</div>
+            <h2>Siapa Customer yang Menghasilkan Profit, Bukan Hanya Revenue?</h2>
+            <p>Performa individu — identifikasi champion dan yang perlu pembinaan</p>
+        </div>
+        <div class="grid-3">
+            <div class="card">
+                <h3><span id="headline-emp-rev">Top by Revenue</span></h3>
+                <div class="h-bar-container" id="emp-rev-chart"></div>
+                <div class="insight-box" id="insight-emp-rev"></div>
+            </div>
+            <div class="card">
+                <h3><span id="headline-emp-prof">Top by Profit</span></h3>
+                <div class="h-bar-container" id="emp-prof-chart"></div>
+                <div class="insight-box good" id="insight-emp-prof"></div>
+            </div>
+            <div class="card">
+                <h3><span id="headline-emp-count">Top by Order Count</span></h3>
+                <div class="h-bar-container" id="emp-count-chart"></div>
+                <div class="insight-box" id="insight-emp-count"></div>
+            </div>
+        </div>
+    </section>
+
+    <section id="conclusion" class="view-section">
+        <div class="slide-header">
+            <div class="story-badge action">Action</div>
+            <h2>Apa yang Harus Dilakukan 30 Hari ke Depan?</h2>
+            <p>Decision framework — setiap rekomendasi punya prioritas, dampak, dan timeline</p>
+        </div>
+        <div class="grid-2">
+            <div class="card" style="border-left:4px solid var(--accent);">
+                <h3 style="color:var(--accent);margin-bottom:14px;"><i class="fa-solid fa-magnifying-glass"></i> Temuan Utama</h3>
+                <ul class="conclusion-list" id="conclusion-findings"></ul>
+            </div>
+            <div class="card" style="border-left:4px solid #43e97b;">
+                <h3 style="color:#43e97b;margin-bottom:14px;"><i class="fa-solid fa-rocket"></i> Action Plan — Prioritas Berdasarkan Dampak</h3>
+                <div id="action-matrix"></div>
+            </div>
+        </div>
+    </section>
+
+</main>
+
+<script>
+const TARGET_YEARS = [2023,2024,2025,2026,2027];
+const MONTHS = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+const FULL_MONTHS = ["January","February","March","April","May","June","July","August","September","October","November","December"];
+const INDO_MONTHS = ["Januari","Februari","Maret","April","Mei","Juni","Juli","Agustus","September","Oktober","November","Desember"];
+const YEAR_COLORS = {2023:'#ff6b6b',2024:'#4ecdc4',2025:'#45b7d1',2026:'#f9ca24',2027:'#a29bfe'};
+const YEAR_GRADS = {2023:'linear-gradient(90deg,#ff6b6b,#ee5a24)',2024:'linear-gradient(90deg,#4ecdc4,#44bd9e)',2025:'linear-gradient(90deg,#45b7d1,#4facfe)',2026:'linear-gradient(90deg,#f9ca24,#f0932b)',2027:'linear-gradient(90deg,#a29bfe,#667eea)'};
+
+let appData = [];
+let groupedData = {};
+
+function normalizeMonthIndex(raw) {
+    if (raw == null) return -1;
+    const s = String(raw).trim();
+    const num = parseInt(s);
+    if (!isNaN(num) && num >= 1 && num <= 12) return num - 1;
+    let idx = MONTHS.findIndex(m => m.toLowerCase() === s.toLowerCase());
+    if (idx >= 0) return idx;
+    idx = FULL_MONTHS.findIndex(m => m.toLowerCase() === s.toLowerCase());
+    if (idx >= 0) return idx;
+    idx = INDO_MONTHS.findIndex(m => m.toLowerCase() === s.toLowerCase());
+    if (idx >= 0) return idx;
+    idx = MONTHS.findIndex(m => m.toLowerCase().startsWith(s.toLowerCase().substring(0,3)));
+    if (idx >= 0) return idx;
+    return -1;
+}
+
+const safeSum = (arr, k) => arr.reduce((s, i) => s + (parseFloat(i[k]) || 0), 0);
+const safeCount = (arr) => arr.length;
+const getUnique = (arr, k) => new Set(arr.map(i => i[k]).filter(Boolean)).size;
+const formatK = (n) => {
+    if (Math.abs(n) >= 1e6) return (n/1e6).toFixed(2)+'M';
+    if (Math.abs(n) >= 1e3) return (n/1e3).toFixed(1)+'K';
+    return n.toFixed(0);
+};
+const formatCur = (n) => new Intl.NumberFormat('en-US',{style:'currency',currency:'USD',maximumFractionDigits:0}).format(n);
+const formatPct = (n) => (n*100).toFixed(1)+'%';
+
+function showAnalysisPopup(e, title, sections) {
+    const popup = document.getElementById('analysis-popup');
+    let html = `<div class="popup-title"><i class="fa-solid fa-chart-column" style="color:var(--accent)"></i> ${title}</div>`;
+    sections.forEach(sec => {
+        html += `<div class="popup-section"><span class="plabel ${sec.type}">${sec.label}</span><br>${sec.text}</div>`;
+        if (sec.divider) html += `<div class="popup-divider"></div>`;
+    });
+    popup.innerHTML = html;
+    popup.style.opacity = '1';
+    const ph = popup.offsetHeight || 200;
+    let px = e.clientX+16, py = e.clientY+16;
+    if (px+360>window.innerWidth) px=e.clientX-370;
+    if (py+ph>window.innerHeight) py=e.clientY-ph-10;
+    popup.style.left = px+'px'; popup.style.top = py+'px';
+}
+function hideAnalysisPopup() { document.getElementById('analysis-popup').style.opacity = '0'; }
+
+async function initDashboard() {
+    try {
+        const response = await fetch('data.json');
+        if (!response.ok) throw new Error('HTTP Error: '+response.status);
+        const jsonData = await response.json();
+        const dataArray = Array.isArray(jsonData) ? jsonData : [];
+        appData = dataArray.filter(item => TARGET_YEARS.includes(parseInt(item["Year"])));
+        if (appData.length === 0) throw new Error("Data kosong atau tidak sesuai filter tahun.");
+        preprocessData();
+        renderDashboardCards();
+        renderDashboardYearlyChart();
+        renderQuarterlyYearChart();
+        renderTrendChart();
+        renderCategoryCharts();
+        renderRegionSection();
+        renderEmployeeSection();
+        generateConclusion();
+        setupKPIMouseEvents();
+        document.getElementById('loader').style.display = 'none';
+    } catch (error) {
+        console.error(error);
+        document.getElementById('loader').innerHTML = `<div style="color:#ff6b6b;text-align:center;padding:20px;">
+            <i class="fa-solid fa-circle-xmark" style="font-size:3rem;margin-bottom:10px;"></i><br>
+            Gagal Memuat Data<br><small>${error.message}</small><br>
+            <small style="color:#7a8baa">Pastikan file data.json tersedia dan gunakan Live Server</small>
+        </div>`;
+    }
+}
+
+function preprocessData() {
+    groupedData = {byYear:{},byYearQuarter:{},byYearMonth:{},byCategory:{},bySubCategory:{},byRegion:{},byEmployee:{},byRegionProduct:{}};
+    appData.forEach(d => {
+        const y=d["Year"], q=d["Quartal"], rawMonth=d["Month "], cat=d["Category"], sub=d["Sub-Category"], reg=d["Region"], emp=d["Customer Name"];
+        const mIdx = normalizeMonthIndex(rawMonth);
+        const mShort = mIdx >= 0 ? MONTHS[mIdx] : String(rawMonth).trim();
+
+        if (!groupedData.byYear[y]) groupedData.byYear[y]=[];
+        groupedData.byYear[y].push(d);
+
+        const yqKey = y+'-'+q;
+        if (!groupedData.byYearQuarter[yqKey]) groupedData.byYearQuarter[yqKey]=[];
+        groupedData.byYearQuarter[yqKey].push(d);
+
+        const ymKey = y+'-'+mShort;
+        if (!groupedData.byYearMonth[ymKey]) groupedData.byYearMonth[ymKey]=[];
+        groupedData.byYearMonth[ymKey].push(d);
+
+        if (!groupedData.byCategory[cat]) groupedData.byCategory[cat]=[];
+        groupedData.byCategory[cat].push(d);
+
+        if (!groupedData.bySubCategory[sub]) groupedData.bySubCategory[sub]=[];
+        groupedData.bySubCategory[sub].push(d);
+
+        if (!groupedData.byRegion[reg]) groupedData.byRegion[reg]=[];
+        groupedData.byRegion[reg].push(d);
+
+        if (!groupedData.byEmployee[emp]) groupedData.byEmployee[emp]=[];
+        groupedData.byEmployee[emp].push(d);
+
+        const regProdKey = reg+'|'+sub;
+        if (!groupedData.byRegionProduct[regProdKey]) groupedData.byRegionProduct[regProdKey]=[];
+        groupedData.byRegionProduct[regProdKey].push(d);
+    });
+}
+
+function setupKPIMouseEvents() {
+    document.querySelectorAll('.kpi-card').forEach(card => {
+        const type = card.getAttribute('data-analysis');
+        card.addEventListener('mouseenter', (e) => {
+            const totalRev=safeSum(appData,"Sales"), totalProf=safeSum(appData,"Profit"), totalOrd=safeCount(appData), uniqueCust=getUnique(appData,"Customer ID");
+            const margin = totalRev>0?totalProf/totalRev:0;
+            const bestYear = Object.entries(groupedData.byYear).sort((a,b)=>safeSum(b[1],"Sales")-safeSum(a[1],"Sales"))[0][0];
+            const analysisMap = {
+                revenue: {title:'Total Revenue', sections:[
+                    {type:'src',label:'Sumber',text:'Field "Sales" 2023-2027. Total: <strong>'+formatCur(totalRev)+'</strong>'},
+                    {type:'result',label:'Hasil',text:'Avg/transaksi: <strong>'+formatCur(totalRev/Math.max(totalOrd,1))+'</strong>. Tahun terbaik: <strong>'+bestYear+'</strong>.',divider:true},
+                    {type:'solution',label:'Solusi',text:'Tingkatkan AOV via bundling & upsell.'},
+                    {type:'instruction',label:'Aksi',text:'Monitor revenue bulanan vs target.'}
+                ]},
+                orders: {title:'Total Transaksi', sections:[
+                    {type:'src',label:'Sumber',text:'Count record 2023-2027. Total: <strong>'+totalOrd.toLocaleString()+'</strong>'},
+                    {type:'result',label:'Hasil',text:'Avg '+Math.round(totalOrd/5).toLocaleString()+'/tahun. Frekuensi: <strong>'+(totalOrd/Math.max(uniqueCust,1)).toFixed(1)+'x</strong>.',divider:true},
+                    {type:'solution',label:'Solusi',text:'Tingkatkan frekuensi via loyalitas & remarketing.'},
+                    {type:'instruction',label:'Aksi',text:'Identifikasi top 20% customer (Pareto).'}
+                ]},
+                profit: {title:'Total Profit', sections:[
+                    {type:'src',label:'Sumber',text:'Field "Profit" 2023-2027. Total: <strong>'+formatCur(totalProf)+'</strong>'},
+                    {type:'result',label:'Hasil',text:'Margin global: <strong>'+formatPct(margin)+'</strong>. '+(margin>0.15?'Efisien.':'Perlu evaluasi biaya.'),divider:true},
+                    {type:'solution',label:'Solusi',text:'Periksa sub-kategori loss, kurangi diskon berlebih.'},
+                    {type:'instruction',label:'Aksi',text:'Set batas diskon maks per kategori.'}
+                ]},
+                customer: {title:'Total Customer', sections:[
+                    {type:'src',label:'Sumber',text:'Unique "Customer ID" 2023-2027. Total: <strong>'+uniqueCust.toLocaleString()+'</strong>'},
+                    {type:'result',label:'Hasil',text:'CLV avg: <strong>'+formatCur(totalRev/Math.max(uniqueCust,1))+'</strong>. Frekuensi: '+(totalOrd/Math.max(uniqueCust,1)).toFixed(1)+'x.',divider:true},
+                    {type:'solution',label:'Solusi',text:'Tingkatkan retensi via membership.'},
+                    {type:'instruction',label:'Aksi',text:'Segmentasi RFM per segmen.'}
+                ]}
+            };
+            const a = analysisMap[type];
+            if (a) showAnalysisPopup(e, a.title, a.sections);
+        });
+        card.addEventListener('mousemove', (e) => {
+            const popup = document.getElementById('analysis-popup');
+            let px=e.clientX+16, py=e.clientY+16;
+            if(px+360>window.innerWidth) px=e.clientX-370;
+            if(py+(popup.offsetHeight||200)>window.innerHeight) py=e.clientY-(popup.offsetHeight||200)-10;
+            popup.style.left=px+'px'; popup.style.top=py+'px';
+        });
+        card.addEventListener('mouseleave', hideAnalysisPopup);
+    });
+}
+
+function renderDashboardCards() {
+    const totalRev=safeSum(appData,"Sales"), totalProf=safeSum(appData,"Profit"), totalOrd=safeCount(appData), uniqueCust=getUnique(appData,"Customer ID");
+    const margin = totalRev>0?totalProf/totalRev:0;
+    document.getElementById('total-revenue').textContent=formatK(totalRev);
+    document.getElementById('total-orders').textContent=totalOrd.toLocaleString();
+    document.getElementById('total-profit').textContent=formatK(totalProf);
+    document.getElementById('total-customer').textContent=uniqueCust.toLocaleString();
+
+    const years=Object.keys(groupedData.byYear).sort();
+    let growthPct = 0, bestYearName = years[years.length-1] || 'N/A';
+    if(years.length>=2){
+        const lastY=years[years.length-1], prevY=years[years.length-2];
+        const lastRev=safeSum(groupedData.byYear[lastY],"Sales"), prevRev=safeSum(groupedData.byYear[prevY],"Sales");
+        growthPct=prevRev>0?((lastRev-prevRev)/prevRev*100).toFixed(1):0;
+        document.getElementById('rev-growth').textContent=(growthPct>=0?'+':'')+growthPct+'% vs '+prevY;
+    }
+    document.getElementById('ord-avg').textContent='Avg '+formatCur(totalRev/Math.max(totalOrd,1))+'/order';
+    document.getElementById('prof-margin').textContent='Margin '+formatPct(margin);
+    document.getElementById('cust-freq').textContent=(totalOrd/Math.max(uniqueCust,1)).toFixed(1)+'x frekuensi';
+
+    const lossSubs = Object.entries(groupedData.bySubCategory).filter(([k,v])=>safeSum(v,"Profit")<0);
+    document.getElementById('finding-revenue').textContent = `↑ ${bestYearName} terkuat (${growthPct>=0?'+':''}${growthPct}%)`;
+    document.getElementById('finding-orders').textContent = `${formatCur(totalRev/Math.max(totalOrd,1))} per transaksi`;
+    document.getElementById('finding-profit').textContent = margin > 0.15 ? `Margin sehat ${formatPct(margin)}` : `${lossSubs.length} sub-kategori merugi`;
+    document.getElementById('finding-customer').textContent = `CLV ${formatCur(totalRev/Math.max(uniqueCust,1))}`;
+}
+
+function renderDashboardYearlyChart() {
+    const container = document.getElementById('dashboard-yearly-chart');
+    container.innerHTML = '';
+    const data = TARGET_YEARS.map(y=>({year:y,val:safeSum(groupedData.byYear[y]||[],"Sales")}));
+    const max = Math.max(...data.map(d=>d.val),1);
+    data.forEach(d => {
+        const w = (d.val/max)*100;
+        const div = document.createElement('div');
+        div.className = 'h-bar-row';
+        div.innerHTML = `
+            <div class="hbar-label" style="width:50px">${d.year}</div>
+            <div class="hbar-track"><div class="hbar-fill" style="width:0;background:${YEAR_GRADS[d.year]}"></div></div>
+            <div class="hbar-value">${formatK(d.val)}</div>
+        `;
+        container.appendChild(div);
+        setTimeout(()=>div.querySelector('.hbar-fill').style.width=w+'%',80);
+    });
+
+    const bestYear = [...data].sort((a,b)=>b.val-a.val)[0];
+    const worstYear = [...data].sort((a,b)=>a.val-b.val)[0];
+    const growthFirst = data.length>=2 && data[0].val>0 ? ((data[data.length-1].val-data[0].val)/data[0].val*100).toFixed(1) : 0;
+
+    document.getElementById('headline-yearly').textContent =
+        `Revenue ${growthFirst>=0?'Tumbuh':'Menurun'} ${Math.abs(growthFirst)}% — ${bestYear.year} Puncak, ${worstYear.year} Terlemah`;
+
+    document.getElementById('insight-yearly-chart').innerHTML =
+        `Tahun terkuat: <strong>${bestYear.year}</strong> (${formatK(bestYear.val)}), terlemah: <strong>${worstYear.year}</strong> (${formatK(worstYear.val)}). Pertumbuhan ${data[0].year}→${data[data.length-1].year}: <strong>${growthFirst>=0?'+':''}${growthFirst}%</strong>. Selisih keduanya ${formatK(bestYear.val - worstYear.val)}.`;
+}
+
+function renderQuarterlyYearChart() {
+    const container = document.getElementById('quarterly-year-chart');
+    container.innerHTML = '';
+    const data = TARGET_YEARS.map(y=>({year:y,val:safeSum(groupedData.byYear[y]||[],"Sales")}));
+    const max = Math.max(...data.map(d=>d.val),1);
+
+    const bestY = [...data].sort((a,b)=>b.val-a.val)[0];
+    document.getElementById('headline-quarterly-year').textContent =
+        `Klik Tahun untuk Drill-Down — ${bestY.year} Paling Kuat`;
+
+    data.forEach(d => {
+        const w = (d.val/max)*100;
+        const div = document.createElement('div');
+        div.className = 'h-bar-row';
+        div.style.cursor='pointer';
+        div.onclick = ()=>openQuarterlyDrilldown(d.year);
+        div.innerHTML = `
+            <div class="hbar-label" style="width:50px">${d.year}</div>
+            <div class="hbar-track"><div class="hbar-fill" style="width:0;background:${YEAR_GRADS[d.year]}"></div></div>
+            <div class="hbar-value">${formatK(d.val)}</div>
+        `;
+        container.appendChild(div);
+        setTimeout(()=>div.querySelector('.hbar-fill').style.width=w+'%',80);
+    });
+
+    document.getElementById('insight-quarterly-year').innerHTML = 'Klik bar tahun di atas untuk melihat breakdown revenue per kuartal (Q1-Q4) dan perbandingan metrik.';
+    renderYearlyComparisonTable();
+}
+
+function openQuarterlyDrilldown(year) {
+    const section = document.getElementById('quarterly-drilldown');
+    section.classList.add('open');
+    document.getElementById('drilldown-title').textContent = 'Detail Analisis Tahun '+year;
+
+    const qContainer = document.getElementById('selected-year-quarterly-chart');
+    qContainer.innerHTML = '';
+    const qData = ['Q1','Q2','Q3','Q4'].map(q => {
+        const key = year+'-'+q;
+        return {label:q, val:safeSum(groupedData.byYearQuarter[key]||[],"Sales"), ord:safeCount(groupedData.byYearQuarter[key]||[]), prof:safeSum(groupedData.byYearQuarter[key]||[],"Profit")};
+    });
+    const maxQ = Math.max(...qData.map(d=>d.val),1);
+
+    qData.forEach(d => {
+        const w = (d.val/maxQ)*100;
+        const div = document.createElement('div');
+        div.className = 'h-bar-row';
+        div.innerHTML = `
+            <div class="hbar-label" style="width:50px">${d.label}</div>
+            <div class="hbar-track"><div class="hbar-fill" style="width:${w}%;background:${YEAR_GRADS[year]}"></div></div>
+            <div class="hbar-value">${formatK(d.val)}</div>
+        `;
+        qContainer.appendChild(div);
+    });
+
+    const bestQ = [...qData].sort((a,b)=>b.val-a.val)[0];
+    const worstQ = [...qData].sort((a,b)=>a.val-b.val)[0];
+    const qGap = worstQ.val>0?((bestQ.val-worstQ.val)/worstQ.val*100).toFixed(0):0;
+
+    document.getElementById('headline-selected-quarterly').textContent =
+        `${bestQ.label} Puncak — Gap ${qGap}% dari ${worstQ.label}`;
+
+    document.getElementById('insight-selected-quarterly').innerHTML =
+        `Kuartal puncuk: <strong>${bestQ.label}</strong> (${formatK(bestQ.val)}), terendah: <strong>${worstQ.label}</strong> (${formatK(worstQ.val)}). Gap: <strong>${qGap}%</strong>. ${parseInt(qGap)>30?'Pola musiman ekstrem — perlu optimasi stok dan kampanye kuartal lemah.':'Distribusi revenue cukup merata antar kuartal.'}`;
+
+    const qBody = document.getElementById('table-quarterly-drilldown');
+    qBody.innerHTML = '';
+    const quarters=['Q1','Q2','Q3','Q4'];
+    quarters.forEach((q,index)=>{
+        const currKey=year+'-'+q;
+        let prevKey = q==='Q1'?(year-1)+'-Q4':year+'-'+quarters[index-1];
+        const currArr=groupedData.byYearQuarter[currKey]||[], prevArr=groupedData.byYearQuarter[prevKey]||[];
+        const currRev=safeSum(currArr,"Sales"), prevRev=safeSum(prevArr,"Sales");
+        const currOrd=safeCount(currArr), currCust=getUnique(currArr,"Customer ID");
+        const avgOrd=currOrd>0?currRev/currOrd:0;
+        let vsPrev='N/A',cls='';
+        if(prevRev>0){const diff=(currRev-prevRev)/prevRev;vsPrev=(diff>0?'+':'')+formatPct(diff);cls=diff>=0?'trend-up':'trend-down';}
+        qBody.innerHTML+=`<tr><td><strong>${q} ${year}</strong></td><td>${formatK(currRev)}</td><td>${currOrd}</td><td>${formatCur(avgOrd)}</td><td>${currCust}</td><td class="${cls}">${vsPrev}</td></tr>`;
+    });
+
+    let dropQuarters = [];
+    for(let i=1;i<4;i++){
+        if(qData[i].val<qData[i-1].val) dropQuarters.push(qData[i-1].label+'→'+qData[i].label);
+    }
+
+    document.getElementById('insight-quarterly-table').innerHTML =
+        `${dropQuarters.length>=2?'<strong style="color:#ff6b6b">Penurunan berturut-turut:</strong> '+dropQuarters.join(', ')+' — momentum melemah.':'Tidak ada penurunan berturut-turut — momentum stabil.'}`;
+
+    setTimeout(()=>section.scrollIntoView({behavior:'smooth'}),100);
+}
+
+function renderYearlyComparisonTable() {
+    const tbody = document.getElementById('table-yearly-full');
+    tbody.innerHTML = '';
+    const years = Object.keys(groupedData.byYear).sort().reverse();
+    const yearStats = [];
+
+    years.forEach(y=>{
+        const arr=groupedData.byYear[y], prevY=(parseInt(y)-1).toString(), prevArr=groupedData.byYear[prevY]||[];
+        const rev=safeSum(arr,"Sales"), prevRevVal=safeSum(prevArr,"Sales");
+        const ord=safeCount(arr), cust=getUnique(arr,"Customer ID"), avg=ord>0?rev/ord:0;
+        let vs='N/A',cls='';
+        if(prevRevVal>0){const d=(rev-prevRevVal)/prevRevVal;vs=(d>0?'+':'')+formatPct(d);cls=d>=0?'trend-up':'trend-down';}
+        yearStats.push({year:y,rev,ord,cust,avg,vs,cls});
+        tbody.innerHTML+=`<tr><td><strong>${y}</strong></td><td>${formatK(rev)}</td><td>${ord}</td><td>${formatCur(avg)}</td><td>${cust}</td><td class="${cls}">${vs}</td></tr>`;
+    });
+
+    const drops = yearStats.filter(s=>s.vs!=='N/A'&&parseFloat(s.vs)<0).length;
+    const avgGrowth = yearStats.filter(s=>s.vs!=='N/A').length>0?
+        (yearStats.filter(s=>s.vs!=='N/A').reduce((sum,s)=>sum+parseFloat(s.vs),0)/yearStats.filter(s=>s.vs!=='N/A').length).toFixed(1):0;
+
+    document.getElementById('insight-yearly-table').innerHTML =
+        `Rata-rata pertumbuhan YoY: <strong>${avgGrowth>=0?'+':''}${avgGrowth}%</strong>. ${drops>0?drops+' tahun pertumbuhan negatif.':'Semua tahun tumbuh positif.'}`;
+}
+
+function renderTrendChart() {
+    const svg=document.getElementById('trend-svg'), legend=document.getElementById('trend-legend');
+    svg.innerHTML=''; legend.innerHTML='';
+    const parent=svg.parentElement;
+    const width=parent.clientWidth||800, height=(parent.clientHeight||470)-50;
+    svg.setAttribute('viewBox','0 0 '+width+' '+height);
+    const padding={top:30,right:30,bottom:50,left:65};
+
+    let allValues=[];
+    let peakData={m:'',y:0,v:0,px:0,py:0}, lowData={m:'',y:0,v:Infinity,px:0,py:0};
+
+    TARGET_YEARS.forEach(y=>{
+        MONTHS.forEach(m=>{const key=y+'-'+m; allValues.push(safeSum(groupedData.byYearMonth[key]||[],"Sales"));});
+    });
+    const maxVal=Math.max(...allValues,1)*1.15;
+
+    const gridLines=5;
+    for(let i=0;i<=gridLines;i++){
+        const y=padding.top+(height-padding.top-padding.bottom)*(1-i/gridLines);
+        const val=maxVal*i/gridLines;
+        const line=document.createElementNS("http://www.w3.org/2000/svg","line");
+        line.setAttribute("x1",padding.left);line.setAttribute("y1",y);line.setAttribute("x2",width-padding.right);line.setAttribute("y2",y);
+        line.setAttribute("stroke","rgba(255,255,255,0.04)");line.setAttribute("stroke-width","1");
+        svg.appendChild(line);
+        const label=document.createElementNS("http://www.w3.org/2000/svg","text");
+        label.setAttribute("x",padding.left-8);label.setAttribute("y",y+4);label.setAttribute("text-anchor","end");
+        label.setAttribute("fill","#5a6a8a");label.setAttribute("font-size","9");label.setAttribute("font-family","Plus Jakarta Sans");
+        label.textContent=formatK(val); svg.appendChild(label);
+    }
+
+    const xStep=(width-padding.left-padding.right)/(MONTHS.length-1);
+    MONTHS.forEach((m,i)=>{
+        const x=padding.left+i*xStep;
+        const text=document.createElementNS("http://www.w3.org/2000/svg","text");
+        text.setAttribute("x",x);text.setAttribute("y",height-padding.bottom+18);text.setAttribute("text-anchor","middle");
+        text.setAttribute("fill","#5a6a8a");text.setAttribute("font-size","10");text.setAttribute("font-family","Plus Jakarta Sans");
+        text.textContent=m; svg.appendChild(text);
+    });
+
+    let yoyGrowthData={};
+
+    TARGET_YEARS.forEach(year=>{
+        const points=[];
+        let yearTotal=0;
+        MONTHS.forEach((m,i)=>{
+            const key=year+'-'+m;
+            const val=safeSum(groupedData.byYearMonth[key]||[],"Sales");
+            yearTotal+=val;
+            const x=padding.left+i*xStep;
+            const y=(height-padding.bottom)-(val/maxVal)*(height-padding.top-padding.bottom);
+            if(val>peakData.v){peakData={m,y,v:val,px:x,py:y};}
+            if(val<lowData.v&&val>0){lowData={m,y,v:val,px:x,py:y};}
+            points.push(x+','+y);
+        });
+
+        if(points.length>0){
+            const firstX=padding.left, lastX=padding.left+(MONTHS.length-1)*xStep, baseY=height-padding.bottom;
+            const areaPath=document.createElementNS("http://www.w3.org/2000/svg","polygon");
+            areaPath.setAttribute("points",points.join(' ')+' '+lastX+','+baseY+' '+firstX+','+baseY);
+            areaPath.setAttribute("fill",YEAR_COLORS[year]);areaPath.setAttribute("opacity","0.04");
+            svg.appendChild(areaPath);
+            const polyline=document.createElementNS("http://www.w3.org/2000/svg","polyline");
+            polyline.setAttribute("points",points.join(" "));polyline.setAttribute("fill","none");
+            polyline.setAttribute("stroke",YEAR_COLORS[year]);polyline.setAttribute("stroke-width","2.5");
+            polyline.setAttribute("class","line-path");polyline.setAttribute("stroke-linejoin","round");
+            svg.appendChild(polyline);
+        }
+
+        MONTHS.forEach((m,i)=>{
+            const key=year+'-'+m;
+            const val=safeSum(groupedData.byYearMonth[key]||[],"Sales");
+            const x=padding.left+i*xStep;
+            const y=(height-padding.bottom)-(val/maxVal)*(height-padding.top-padding.bottom);
+            const circle=document.createElementNS("http://www.w3.org/2000/svg","circle");
+            circle.setAttribute("cx",x);circle.setAttribute("cy",y);circle.setAttribute("r",3.5);
+            circle.setAttribute("fill","#0f1629");circle.setAttribute("stroke",YEAR_COLORS[year]);circle.setAttribute("stroke-width","2");
+            circle.setAttribute("class","chart-dot");
+            circle.addEventListener('mouseenter',()=>{circle.setAttribute("r",6);circle.setAttribute("fill","#fff");});
+            circle.addEventListener('mouseleave',()=>{circle.setAttribute("r",3.5);circle.setAttribute("fill","#0f1629");});
+            svg.appendChild(circle);
+        });
+
+        const prevYearKey = (year-1);
+        if(groupedData.byYear[prevYearKey]){
+            const prevTotal=safeSum(groupedData.byYear[prevYearKey],"Sales");
+            if(prevTotal>0) yoyGrowthData[year]=((yearTotal-prevTotal)/prevTotal*100).toFixed(1);
+        }
+        legend.innerHTML+=`<div class="legend-item"><div class="legend-dot" style="background:${YEAR_COLORS[year]};box-shadow:0 0 6px ${YEAR_COLORS[year]}40"></div><span>${year} (${formatK(yearTotal)})</span></div>`;
+    });
+
+    function addTrendAnnotation(x, y, labelText, color, above) {
+        const offsetY = above ? -20 : 22;
+        const bg = document.createElementNS("http://www.w3.org/2000/svg","rect");
+        const textW = labelText.length * 5.5 + 12;
+        bg.setAttribute("x", x - textW/2); bg.setAttribute("y", y + offsetY - 9);
+        bg.setAttribute("width", textW); bg.setAttribute("height", 16);
+        bg.setAttribute("rx", 4); bg.setAttribute("fill", color); bg.setAttribute("opacity", "0.15");
+        svg.appendChild(bg);
+        const label = document.createElementNS("http://www.w3.org/2000/svg","text");
+        label.setAttribute("x", x); label.setAttribute("y", y + offsetY + 2);
+        label.setAttribute("text-anchor", "middle");
+        label.setAttribute("fill", color); label.setAttribute("font-size", "9");
+        label.setAttribute("font-weight", "700"); label.setAttribute("font-family","Plus Jakarta Sans");
+        label.textContent = labelText; svg.appendChild(label);
+        const dash = document.createElementNS("http://www.w3.org/2000/svg","line");
+        dash.setAttribute("x1",x);dash.setAttribute("y1",y+(above?-6:6));
+        dash.setAttribute("x2",x);dash.setAttribute("y2",y+offsetY+(above?8:-6));
+        dash.setAttribute("stroke",color);dash.setAttribute("stroke-width","1");
+        dash.setAttribute("stroke-dasharray","3,2");dash.setAttribute("opacity","0.5");
+        svg.appendChild(dash);
+    }
+
+    if(peakData.v > 0) addTrendAnnotation(peakData.px, peakData.py, `▲ Puncak ${formatK(peakData.v)}`, '#43e97b', true);
+    if(lowData.v < Infinity) addTrendAnnotation(lowData.px, lowData.py, `▼ Terendah ${formatK(lowData.v)}`, '#ff6b6b', false);
+
+    const yoyText = Object.entries(yoyGrowthData).map(([y,g])=>y+': '+(g>=0?'+':'')+g+'%').join(', ');
+    const volatility = peakData.v > 0 && lowData.v < Infinity ? ((peakData.v - lowData.v) / lowData.v * 100).toFixed(0) : 'N/A';
+
+    let monthAverages = MONTHS.map((m,i)=>{
+        let sum=0,count=0;
+        TARGET_YEARS.forEach(y=>{const key=y+'-'+m;const v=safeSum(groupedData.byYearMonth[key]||[],"Sales");sum+=v;count++;});
+        return {month:m,avg:count>0?sum/count:0};
+    });
+    const bestMonth = [...monthAverages].sort((a,b)=>b.avg-a.avg)[0];
+    const worstMonth = [...monthAverages].sort((a,b)=>a.avg-b.avg)[0];
+
+    document.getElementById('insight-trend').innerHTML =
+        `Puncak: <strong>${peakData.m} ${peakData.y}</strong> (${formatK(peakData.v)}), terendah: <strong>${lowData.m} ${lowData.y}</strong> (${formatK(lowData.v)}). Volatilitas: <strong>${volatility}%</strong>. Bulan rata-rata terkuat: <strong>${bestMonth.month}</strong>, terlemah: <strong>${worstMonth.month}</strong>. YoY: ${yoyText||'N/A'}.`;
+}
+
+function renderCategoryCharts() {
+    renderHBarWithInsight('cat-rev-chart',groupedData.byCategory,'Sales','linear-gradient(90deg,#43e97b,#38f9d7)','insight-cat-rev','good',(sorted)=>{
+        const top=sorted[0];
+        const totalG=safeSum(appData,"Sales"), share=totalG>0?(top.val/totalG*100).toFixed(1):0;
+        const arr=groupedData.byCategory[top.label]||[], prof=safeSum(arr,"Profit"), margin=top.val>0?prof/top.val:0;
+        document.getElementById('headline-cat-rev').textContent =
+            `${top.label} Kuasai ${share}% Revenue — ${parseFloat(share)>40?'Risiko Konsentrasi Tinggi':'Diversifikasi Cukup'}`;
+        return `<strong>${top.label}</strong> mendominasi ${share}% revenue (${formatK(top.val)}). Margin: ${formatPct(margin)}. ${parseFloat(share)>40?'Risiko konsentrasi >40%.':'Diversifikasi cukup.'}`;
+    });
+
+    renderHBarWithInsight('cat-prof-chart',groupedData.byCategory,'Profit','linear-gradient(90deg,#4facfe,#00f2fe)','insight-cat-prof','',sorted=>{
+        const top=sorted[0], arr=groupedData.byCategory[top.label]||[], rev=safeSum(arr,"Sales"), margin=rev>0?top.val/rev:0;
+        const loss=sorted.filter(d=>d.val<0);
+        document.getElementById('headline-cat-prof').textContent =
+            loss.length > 0
+            ? `${loss.length} Kategori Merugi — ${top.label} Penopang Profit`
+            : `Semua Kategori Profitable — ${top.label} Terkuat`;
+        return `<strong>${top.label}</strong> profit tertinggi (margin ${formatPct(margin)}). ${loss.length>0?loss.length+' kategori merugi — profit dari yang menang menutupi loss ini.':''}`;
+    });
+
+    const container=document.getElementById('subcat-prof-chart');
+    container.innerHTML='';
+    const subData=Object.entries(groupedData.bySubCategory).map(([k,v])=>({label:k,val:safeSum(v,"Profit")})).sort((a,b)=>a.val-b.val);
+    const maxProf=Math.max(...subData.map(d=>Math.abs(d.val)),1);
+
+    subData.slice(0,12).forEach(d=>{
+        const w=(Math.abs(d.val)/maxProf)*100;
+        const isLoss=d.val<0;
+        const grad=isLoss?'linear-gradient(90deg,#ff6b6b,#ee5a24)':'linear-gradient(90deg,#43e97b,#38f9d7)';
+        const div=document.createElement('div');
+        div.className = isLoss ? 'h-bar-row loss-row' : 'h-bar-row';
+        div.innerHTML=`<div class="hbar-label" style="text-align:left;width:170px;">${d.label}</div><div class="hbar-track"><div class="hbar-fill" style="width:${w}%;background:${grad};"></div></div><div class="hbar-value" style="color:${isLoss?'#ff6b6b':'#43e97b'}">${formatK(d.val)}</div>`;
+        container.appendChild(div);
+    });
+
+    const lossSubs = subData.filter(d=>d.val<0);
+    const totalLoss=lossSubs.reduce((s,d)=>s+d.val,0);
+    const topLoser=lossSubs.length>0?[...lossSubs].sort((a,b)=>a.val-b.val)[0]:null;
+    const totalProfAll=safeSum(appData,"Profit");
+    const lossShareOfProfit=totalProfAll>0?(Math.abs(totalLoss)/totalProfAll*100).toFixed(1):0;
+
+    document.getElementById('headline-subcat-loss').textContent =
+        `${lossSubs.length} Sub-Kategori Merugi — Menyerap ${lossShareOfProfit}% dari Total Profit`;
+
+    document.getElementById('insight-subcat-loss').innerHTML =
+        `<strong>${lossSubs.length} sub-kategori merugi</strong>, total loss ${formatK(Math.abs(totalLoss))} = ${lossShareOfProfit}% profit. Terburuk: <strong>${topLoser?topLoser.label:'-'}</strong> (${formatK(Math.abs(topLoser?topLoser.val:0))}).`;
+}
+
+function renderRegionSection() {
+    renderHBarWithInsight('region-chart',groupedData.byRegion,'Sales','linear-gradient(90deg,#a29bfe,#667eea)','insight-region','',sorted=>{
+        const top=sorted[0], arr=groupedData.byRegion[top.label]||[], prof=safeSum(arr,"Profit"), margin=top.val>0?prof/top.val:0;
+        const worst=sorted[sorted.length-1], worstArr=groupedData.byRegion[worst.label]||[], worstProf=safeSum(worstArr,"Profit"), worstMargin=worst.val>0?worstProf/worst.val:0;
+        const gapPct = worst.val>0?((top.val-worst.val)/worst.val*100).toFixed(0):0;
+
+        document.getElementById('headline-region').textContent =
+            `${top.label} Memimpin — Gap ${gapPct}% dari ${worst.label}`;
+
+        return `<strong>${top.label}</strong> memimpin (margin ${formatPct(margin)}), <strong>${worst.label}</strong> terlemah (margin ${formatPct(worstMargin)}). Gap ${gapPct}%.`;
+    });
+
+    const tbody=document.getElementById('table-region-detail');
+    tbody.innerHTML='';
+    const regions=Object.entries(groupedData.byRegion).map(([r,arr])=>{
+        const rev=safeSum(arr,"Sales"), prof=safeSum(arr,"Profit"), margin=rev>0?prof/rev:0;
+        const catMap={};arr.forEach(i=>catMap[i.Category]=(catMap[i.Category]||0)+parseFloat(i.Sales));
+        const topCat=Object.entries(catMap).sort((a,b)=>b[1]-a[1])[0];
+        return {region:r,rev,prof,margin,cust:getUnique(arr,"Customer ID"),topCat:topCat?topCat[0]:'-'};
+    }).sort((a,b)=>b.rev-a.rev);
+    regions.forEach(r=>{
+        tbody.innerHTML+=`<tr><td><strong>${r.region}</strong></td><td>${formatK(r.rev)}</td><td style="color:${r.prof>=0?'#43e97b':'#ff6b6b'}">${formatK(r.prof)}</td><td>${formatPct(r.margin)}</td><td>${r.cust}</td><td><span style="background:rgba(78,205,196,0.1);padding:2px 8px;border-radius:6px;font-size:0.75rem;color:var(--accent)">${r.topCat}</span></td></tr>`;
+    });
+    const bestReg=regions[0], worstReg=regions[regions.length-1];
+    document.getElementById('insight-region-table').innerHTML =
+        `<strong>${bestReg.region}</strong> margin ${formatPct(bestReg.margin)}, <strong>${worstReg.region}</strong> margin ${formatPct(worstReg.margin)}. ${bestReg.topCat!==worstReg.topCat?'Kategori unggulan berbeda — preferensi lokal perlu diakomodasi.':'Kategori unggulan sama — fokus tingkatkan volume di region lemah.'}`;
+
+    const tbodyProd=document.getElementById('table-region-product');
+    tbodyProd.innerHTML='';
+    const regProdData=Object.entries(groupedData.byRegionProduct).map(([key,arr])=>{const[reg,prod]=key.split('|');return{region:reg,product:prod,rev:safeSum(arr,"Sales")};});
+    const uniqueRegions=[...new Set(regProdData.map(d=>d.region))];
+    uniqueRegions.forEach(reg=>{
+        const prodsInReg=regProdData.filter(d=>d.region===reg).sort((a,b)=>b.rev-a.rev);
+        const topProd=prodsInReg[0];
+        if(topProd){
+            const totalRegRev=regions.find(r=>r.region===reg)?.rev||1;
+            const share=(topProd.rev/totalRegRev*100).toFixed(1);
+            tbodyProd.innerHTML+=`<tr><td><strong>${reg}</strong></td><td>${topProd.product}</td><td>${formatK(topProd.rev)} (${share}%)</td><td style="font-size:0.78rem;color:var(--text-secondary)">${parseFloat(share)>15?'Cash cow — jaga stok & pricing.':'Kontribusi merata — diversifikasi.'}</td></tr>`;
+        }
+    });
+    document.getElementById('insight-region-product').innerHTML =
+        'Produk anchor per region harus diprioritaskan stoknya. Region dengan kontribusi >15% dari satu produk perlu diversifikasi.';
+}
+
+function renderEmployeeSection() {
+    renderHBarWithInsight('emp-rev-chart',groupedData.byEmployee,'Sales','linear-gradient(90deg,#4facfe,#00f2fe)','insight-emp-rev','',sorted=>{
+        const top=sorted[0], arr=groupedData.byEmployee[top.label]||[], prof=safeSum(arr,"Profit"), ord=safeCount(arr), margin=top.val>0?prof/top.val:0;
+        const bottom=sorted[sorted.length-1];
+        const gapPct = bottom.val>0?((top.val-bottom.val)/bottom.val*100).toFixed(0):'N/A';
+        document.getElementById('headline-emp-rev').textContent =
+            `${top.label} Top Revenue — ${gapPct}% di Atas Terendah`;
+        return `<strong>${top.label}</strong> revenue tertinggi (${formatK(top.val)}), ${ord} transaksi, margin ${formatPct(margin)}. ${margin<0.1?'Margin tipis — perlu upselling.':'Performa solid.'}`;
+    });
+    renderHBarWithInsight('emp-prof-chart',groupedData.byEmployee,'Profit','linear-gradient(90deg,#43e97b,#38f9d7)','insight-emp-prof','good',sorted=>{
+        const top=sorted[0], arr=groupedData.byEmployee[top.label]||[], rev=safeSum(arr,"Sales"), margin=rev>0?top.val/rev:0;
+        const lossEmps = sorted.filter(d=>d.val<0);
+        document.getElementById('headline-emp-prof').textContent =
+            lossEmps.length > 0
+            ? `${top.label} Profit Terbaik — ${lossEmps.length} Orang Merugi`
+            : `${top.label} Profit Terbaik (Margin ${formatPct(margin)})`;
+        return `<strong>${top.label}</strong> profit tertinggi, margin ${formatPct(margin)}. ${lossEmps.length>0?lossEmps.length+' customer merugi — evaluasi diskon & targeting.':'Semua customer profitabel.'}`;
+    });
+
+    const container=document.getElementById('emp-count-chart');
+    container.innerHTML='';
+    const countData=Object.entries(groupedData.byEmployee).map(([k,v])=>({label:k,val:safeCount(v)})).sort((a,b)=>b.val-a.val).slice(0,10);
+    const maxC=Math.max(...countData.map(d=>d.val),1);
+    countData.forEach(d=>{
+        const w=(d.val/maxC)*100;
+        const div=document.createElement('div');div.className='h-bar-row';
+        div.innerHTML=`<div class="hbar-label">${d.label}</div><div class="hbar-track"><div class="hbar-fill" style="width:${w}%;background:linear-gradient(90deg,#a29bfe,#667eea)"></div></div><div class="hbar-value">${d.val}</div>`;
+        container.appendChild(div);
+    });
+    const topCount=countData[0], topArr=groupedData.byEmployee[topCount.label]||[];
+    const topRev=safeSum(topArr,"Sales"), topAvgOrd=topCount.val>0?topRev/topCount.val:0;
+    document.getElementById('headline-emp-count').textContent =
+        `${topCount.label} Paling Aktif — Avg ${formatCur(topAvgOrd)}/Order`;
+    document.getElementById('insight-emp-count').innerHTML =
+        `<strong>${topCount.label}</strong> paling aktif (${topCount.val} transaksi), avg ${formatCur(topAvgOrd)}/order. ${topAvgOrd<200?'Avg order rendah — latih upselling.':'Frekuensi & nilai seimbang.'}`;
+}
+
+function renderHBarWithInsight(containerId, dataObj, valKey, gradOverride, insightId, insightClass, insightFn) {
+    const container=document.getElementById(containerId);
+    if(!container) return;
+    container.innerHTML='';
+    const sorted=Object.entries(dataObj).map(([k,v])=>({label:k,val:safeSum(v,valKey)})).sort((a,b)=>b.val-a.val).slice(0,8);
+    const max=Math.abs(sorted[0]?.val||1);
+
+    sorted.forEach(d=>{
+        const w=Math.max(Math.abs(d.val),0)>0?(Math.abs(d.val)/max)*100:0;
+        const div=document.createElement('div');div.className='h-bar-row';
+        div.innerHTML=`<div class="hbar-label" title="${d.label}">${d.label}</div><div class="hbar-track"><div class="hbar-fill" style="width:0%;background:${gradOverride}"></div></div><div class="hbar-value">${formatK(d.val)}</div>`;
+        container.appendChild(div);
+        setTimeout(()=>div.querySelector('.hbar-fill').style.width=w+'%',80);
+    });
+
+    if(insightId&&insightFn) {
+        const el=document.getElementById(insightId);
+        if(el) el.innerHTML=insightFn(sorted);
+    }
+}
+
+function generateConclusion() {
+    const totalRev=safeSum(appData,"Sales"), totalProf=safeSum(appData,"Profit"), margin=totalProf/Math.max(totalRev,1);
+    const topCatEntry=Object.entries(groupedData.byCategory).sort((a,b)=>safeSum(b[1],"Sales")-safeSum(a[1],"Sales"))[0];
+    const topCat=topCatEntry[0], topCatRev=safeSum(topCatEntry[1],"Sales"), topCatShare=totalRev>0?(topCatRev/totalRev*100).toFixed(1):0;
+    const worstSub=Object.entries(groupedData.bySubCategory).map(([k,v])=>({k,v:safeSum(v,"Profit")})).sort((a,b)=>a.v-b.v)[0];
+    const bestRegEntry=Object.entries(groupedData.byRegion).sort((a,b)=>safeSum(b[1],"Sales")-safeSum(a[1],"Sales"))[0];
+    const bestReg=bestRegEntry[0], bestRegProf=safeSum(bestRegEntry[1],"Profit"), bestRegRev=safeSum(bestRegEntry[1],"Sales");
+    const bestRegMargin = bestRegRev>0 ? bestRegProf/bestRegRev : 0;
+    const worstRegEntry=Object.entries(groupedData.byRegion).sort((a,b)=>safeSum(a[1],"Sales")-safeSum(b[1],"Sales"))[0];
+    const worstReg=worstRegEntry[0];
+    const lossEmps = Object.entries(groupedData.byEmployee).filter(([k,v])=>safeSum(v,"Profit")<0);
+
+    document.getElementById('conclusion-findings').innerHTML=`
+        <li><strong>Margin Global ${formatPct(margin)}</strong> — ${margin>0.15?'Efisien.':'Tertekan — evaluasi biaya & pricing.'}</li>
+        <li><strong>${topCat} menguasai ${topCatShare}% revenue</strong> — ${parseFloat(topCatShare)>40?'Risiko konsentrasi tinggi.':'Diversifikasi cukup.'}</li>
+        <li><strong>${worstSub.k} merugi ${formatK(Math.abs(worstSub.v))}</strong> — menyerap profit tanpa kontribusi positif.</li>
+        <li><strong>${bestReg} vs ${worstReg}</strong> — blueprint sukses belum direplikasi. Margin ${bestReg}: ${formatPct(bestRegMargin)}.</li>
+        ${lossEmps.length>0?`<li><strong>${lossEmps.length} customer merugi</strong> — volume tinggi bukan jaminan profit.</li>`:''}
+    `;
+
+    const actions = [
+        {
+            priority: 'P1',
+            title: `Hentikan Hemoragi: ${worstSub.k}`,
+            desc: `Sub-kategori ini menyerap ${formatK(Math.abs(worstSub.v))} dari profit total. Audit diskon >30%, negosiasi ulang supplier, atau discontinuation dalam 60 hari.`,
+            impact: `+${formatK(Math.abs(worstSub.v))} profit`,
+            effort: 'Medium',
+            timeline: '30 hari'
+        },
+        {
+            priority: 'P2',
+            title: `Fortifikasi ${topCat}: Lindungi Revenue Engine`,
+            desc: `${topCat} menyumbang ${topCatShare}% revenue — risiko konsentrasi. Tingkatkan bundling dan diversifikasi ke kategori growth.`,
+            impact: `+${formatK(totalRev * 0.05)} diversifikasi`,
+            effort: 'Low',
+            timeline: '60 hari'
+        },
+        {
+            priority: 'P3',
+            title: `Replikasi Sukses ${bestReg} ke ${worstReg}`,
+            desc: `Blueprint ${bestReg} (margin ${formatPct(bestRegMargin)}) perlu diadaptasi ke ${worstReg}. Transfer best practices dan optimasi distribusi.`,
+            impact: `+${formatK(safeSum(worstRegEntry[1],"Sales") * 0.3)} revenue`,
+            effort: 'High',
+            timeline: '90 hari'
+        }
+    ];
+
+    document.getElementById('action-matrix').innerHTML = actions.map(a => `
+        <div class="action-item">
+            <div class="action-priority ${a.priority.toLowerCase()}">${a.priority}</div>
+            <div class="action-body">
+                <h4>${a.title}</h4>
+                <p>${a.desc}</p>
+                <div class="action-meta">
+                    <span class="action-tag impact">💡 Impact: ${a.impact}</span>
+                    <span class="action-tag effort">⚡ Effort: ${a.effort}</span>
+                    <span class="action-tag timeline">📅 ${a.timeline}</span>
+                </div>
+            </div>
+        </div>
+    `).join('');
+}
+
+function switchView(viewId,el) {
+    document.querySelectorAll('.view-section').forEach(s=>s.classList.remove('active'));
+    document.getElementById(viewId).classList.add('active');
+    document.querySelectorAll('.nav-item').forEach(n=>n.classList.remove('active'));
+    el.classList.add('active');
+    if(viewId==='trend') setTimeout(renderTrendChart,150);
+}
+
+window.addEventListener('DOMContentLoaded',initDashboard);
+</script>
+</body>
+</html>
